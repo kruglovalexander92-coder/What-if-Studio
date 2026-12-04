@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0c0c0e;
+  --color-ink-surface: #141418;
+  --color-ink-elevated: #1b1b21;
+  --color-ink-border: #27272f;
+  --color-parchment: #edeae4;
+  --color-parchment-muted: #a1a1aa;
+  --color-garnet: #c83e4d;
+  --color-garnet-deep: #8f2432;
+  --color-amber-gold: #d4a359;
+  --color-rpg-dark: #141418;
+  --color-rpg-slate: #27272f;
+  --color-rpg-crimson: #8f2432;
+  --color-rpg-gold: #d4a359;
+  --color-rpg-text: #edeae4;
+}
+
+@layer base {
+  html {
+    background-color: #0c0c0e;
+    color: #edeae4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0c0c0e;
+    color: #edeae4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.prose-custom p {
+  margin-bottom: 1em;
+  line-height: 1.75;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0c0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272f;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a359;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-prose {
+    color: #111827 !important;
+    background: #ffffff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
